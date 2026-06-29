@@ -161,251 +161,231 @@ function initHomeAnimations() {
     }
   });
 
-  // ── ABOUT PREVIEW ───────────────────────────────── //
-  
-  // Left content
-  const aboutHeading = document.querySelector('.about-preview__heading');
-  if (aboutHeading) {
-    splitReveal(aboutHeading, '.about-preview', 'top 75%');
+  // ── ABOUT CREATIVE ───────────────────────────────── //
+  const aboutCreativeHeading = document.querySelector('.about-creative__heading');
+  if (aboutCreativeHeading) {
+    splitReveal(aboutCreativeHeading, '.about-creative', 'top 75%');
   }
 
-  gsap.from('.about-preview__text, .btn--read-more', {
+  gsap.from('.about-creative__text, .btn--read-more', {
     opacity: 0,
     y: 30,
     duration: 1,
     stagger: 0.15,
     ease: 'expo.out',
     scrollTrigger: {
-      trigger: '.about-preview__content',
+      trigger: '.about-creative__left',
       start: 'top 75%',
       toggleActions: 'play none none none'
     }
   });
 
-  // Staggered images reveal
-  const tlImages = gsap.timeline({
-    scrollTrigger: {
-      trigger: '.about-preview__images',
-      start: 'top 75%',
-      toggleActions: 'play none none none'
-    }
-  });
-
-  // Start them from a central point, stacked directly on top of each other
-  tlImages.from('.about-img', {
-    opacity: 0,
-    scale: 0.8,
-    rotation: 0,
-    x: 0,
-    y: 0,
-    duration: 1.2,
-    stagger: 0.1,
-    ease: 'back.out(1.2)'
-  });
-
-  // Grid reveal
-  gsap.from('.about-grid__item', {
-    opacity: 0,
-    y: 40,
-    duration: 0.8,
-    stagger: 0.1,
-    ease: 'power3.out',
-    scrollTrigger: {
-      trigger: '.about-grid',
-      start: 'top 85%',
-      toggleActions: 'play none none none'
-    }
-  });
-
-  // ── SERVICES ───────────────────────────────────── //
-  const servicesHeading = document.querySelector('.services-home__heading');
-  if (servicesHeading) {
-    splitReveal(servicesHeading, '.services-home', 'top 75%');
-  }
-
-  gsap.from('.service-card', {
+  gsap.from('.about-mask-card', {
     opacity: 0,
     y: 50,
     duration: 1,
-    stagger: 0.12,
-    ease: 'expo.out',
+    stagger: 0.2,
+    ease: 'power3.out',
     scrollTrigger: {
-      trigger: '.services-home__grid',
-      start: 'top 80%',
+      trigger: '.about-creative__right',
+      start: 'top 75%',
       toggleActions: 'play none none none'
     }
   });
 
-  // ── PROJECTS HORIZONTAL PINNED SCROLL ────────────── //
-  const track = document.getElementById('proj-track');
-  const projHeading = document.querySelector('.projects-home__heading');
-  
-  if (projHeading) {
-    splitReveal(projHeading, '.projects-home', 'top 75%');
+  // ── MARQUEE CREATIVE ─────────────────────────────── //
+  gsap.to('.marquee-track', {
+    xPercent: -30,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '.marquee-creative',
+      start: 'top bottom',
+      end: 'bottom top',
+      scrub: 0.5
+    }
+  });
+
+  // ── SERVICES STACK ───────────────────────────────── //
+  const servicesStackHeading = document.querySelector('.services-stack__heading');
+  if (servicesStackHeading) {
+    splitReveal(servicesStackHeading, '.services-stack', 'top 75%');
   }
 
-  if (track && window.innerWidth > 1024) {
-    // Style adjustments for GSAP pinned horizontal scroll on desktop
-    track.style.overflowX = 'visible';
-    track.style.scrollSnapType = 'none';
-    
-    // Ensure parent hides overflow
-    const parent = track.parentElement;
-    if (parent) parent.style.overflow = 'hidden';
-
-    // Stagger fade-in of cards first
-    gsap.from('.project-card', {
+  gsap.utils.toArray('.stack-card').forEach((card, i) => {
+    gsap.from(card, {
       opacity: 0,
-      y: 60,
-      duration: 1.2,
-      stagger: 0.1,
-      ease: 'expo.out',
-      scrollTrigger: {
-        trigger: '.projects-home',
-        start: 'top 75%',
-        toggleActions: 'play none none none'
-      }
-    });
-
-    // Pinned horizontal animation
-    const getScrollAmount = () => track.scrollWidth - window.innerWidth;
-    
-    gsap.to(track, {
-      x: () => -getScrollAmount(),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.projects-scroll',
-        pin: true,
-        scrub: true,
-        start: 'center center',
-        end: () => `+=${getScrollAmount()}`,
-        invalidateOnRefresh: true,
-      }
-    });
-  } else {
-    // Simple fade-in for mobile/native scroll
-    gsap.from('.project-card', {
-      opacity: 0,
-      x: 40,
+      y: 50,
       duration: 1,
-      stagger: 0.1,
       ease: 'expo.out',
       scrollTrigger: {
-        trigger: '.projects-scroll__track',
+        trigger: card,
         start: 'top 80%',
         toggleActions: 'play none none none'
       }
     });
+  });
+
+  // ── PROJECTS KINETIC (Cursor Follow) ─────────────── //
+  const projKineticHeading = document.querySelector('.projects-kinetic__heading');
+  if (projKineticHeading) {
+    splitReveal(projKineticHeading, '.projects-kinetic', 'top 75%');
   }
 
-  // ── WHY ASPIRA METRICS ──────────────────────────── //
-  gsap.utils.toArray('.why-metric__value[data-target]').forEach(el => {
-    const target = parseFloat(el.dataset.target);
-    const suffix = el.dataset.suffix || '';
-    ScrollTrigger.create({
-      trigger: el,
-      start: 'top 80%',
-      once: true,
-      onEnter: () => {
-        gsap.to({ val: 0 }, {
-          val: target,
-          duration: 2,
-          ease: 'power3.out',
-          onUpdate: function() {
-            el.textContent = Math.round(this.targets()[0].val) + suffix;
-          }
-        });
-      }
-    });
-  });
+  const cursorImgContainer = document.getElementById('cursor-img-container');
+  const cursorImgTarget = document.getElementById('cursor-img-target');
+  const projectItems = document.querySelectorAll('.project-list-item');
+  const projectsListWrap = document.querySelector('.projects-list-wrap');
 
-  gsap.from('.why-feature', {
-    opacity: 0,
-    x: 40,
-    duration: 1,
-    stagger: 0.1,
-    ease: 'expo.out',
+  if (cursorImgContainer && projectsListWrap) {
+    // Initial State: Centered, closed shutter, blurred, scaled up
+    gsap.set(cursorImgContainer, { xPercent: -50, yPercent: -50, opacity: 0, clipPath: 'inset(50% 0% 50% 0%)', filter: 'blur(15px)' });
+    gsap.set(cursorImgTarget, { scale: 1.4 });
+
+    let xTo = gsap.quickTo(cursorImgContainer, "x", {duration: 0.6, ease: "power3"});
+    let yTo = gsap.quickTo(cursorImgContainer, "y", {duration: 0.6, ease: "power3"});
+
+    projectsListWrap.addEventListener("mousemove", (e) => {
+      const rect = projectsListWrap.getBoundingClientRect();
+      xTo(e.clientX - rect.left);
+      yTo(e.clientY - rect.top);
+    });
+
+    projectItems.forEach(item => {
+      item.addEventListener("mouseenter", () => {
+        const imgSrc = item.getAttribute("data-img");
+        if (imgSrc) {
+          cursorImgTarget.src = imgSrc;
+        }
+        // Shutter open, blur off, container appears
+        gsap.to(cursorImgContainer, { 
+          opacity: 1, 
+          clipPath: 'inset(0% 0% 0% 0%)', 
+          filter: 'blur(0px)', 
+          duration: 0.7, 
+          ease: "expo.out" 
+        });
+        // Inner image scales down to 1
+        gsap.to(cursorImgTarget, { 
+          scale: 1, 
+          duration: 0.7, 
+          ease: "expo.out" 
+        });
+        
+        gsap.to(item, { opacity: 1, x: 20, duration: 0.4 });
+      });
+
+      item.addEventListener("mouseleave", () => {
+        // Shutter close, blur on, container fades out
+        gsap.to(cursorImgContainer, { 
+          opacity: 0, 
+          clipPath: 'inset(50% 0% 50% 0%)', 
+          filter: 'blur(15px)', 
+          duration: 0.5, 
+          ease: "power2.inOut" 
+        });
+        // Inner image scales back up
+        gsap.to(cursorImgTarget, { 
+          scale: 1.4, 
+          duration: 0.5, 
+          ease: "power2.inOut" 
+        });
+
+        gsap.to(item, { opacity: 0.5, x: 0, duration: 0.4 });
+      });
+    });
+  }
+
+  // ── WHY ASPIRA (Creative Symmetrical) ───────────── //
+  const whyCreativeHeading = document.querySelector('.why-creative-heading');
+  if (whyCreativeHeading) {
+    splitReveal(whyCreativeHeading, '.why-aspira-creative', 'top 75%');
+  }
+
+  gsap.from('.why-creative-col--left .why-point', {
     scrollTrigger: {
-      trigger: '.why-aspira__features',
+      trigger: '.why-creative-grid',
       start: 'top 80%',
       toggleActions: 'play none none none'
-    }
+    },
+    x: -50,
+    opacity: 0,
+    duration: 1,
+    stagger: 0.2,
+    ease: 'expo.out'
   });
 
-  // ── PROCESS VERTICAL SCROLL ─────────────────────── //
-  const processSteps = gsap.utils.toArray('.process-step');
-  const processImages = gsap.utils.toArray('.process__img');
+  gsap.from('.why-creative-center', {
+    scrollTrigger: {
+      trigger: '.why-creative-grid',
+      start: 'top 80%',
+      toggleActions: 'play none none none'
+    },
+    scale: 0.8,
+    opacity: 0,
+    duration: 1.5,
+    ease: 'expo.out'
+  });
 
-  if (processSteps.length > 0) {
-    // Desktop smooth pin for the image container
-    let mm = gsap.matchMedia();
-    mm.add("(min-width: 1025px)", () => {
-      ScrollTrigger.create({
-        trigger: '.process__media-container',
-        start: 'top 15%', // Pins when the image reaches 15% from the top
-        endTrigger: '.process__layout',
-        end: 'bottom bottom', // Unpins when the section ends
-        pin: true,
-        pinSpacing: false,
-        invalidateOnRefresh: true
-      });
-    });
+  gsap.from('.why-creative-col--right .why-point', {
+    scrollTrigger: {
+      trigger: '.why-creative-grid',
+      start: 'top 80%',
+      toggleActions: 'play none none none'
+    },
+    x: 50,
+    opacity: 0,
+    duration: 1,
+    stagger: 0.2,
+    ease: 'expo.out'
+  });
 
-    // Progress Line Fill
-    gsap.to('.process__line-v-fill', {
-      height: '100%',
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.process__scrolling',
-        start: 'top center',
-        end: 'bottom center',
-        scrub: true
-      }
-    });
+  // ── PROCESS FACADE GRID ──────────────────────────── //
+  const processFacadeHeading = document.querySelector('.process-facade__heading');
+  if (processFacadeHeading) {
+    splitReveal(processFacadeHeading, '.process-facade', 'top 75%');
+  }
 
-    processSteps.forEach((step, i) => {
-      // Fade in text
-      gsap.fromTo(step, 
-        { opacity: 0, y: 50 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1,
-          ease: 'expo.out',
-          scrollTrigger: {
-            trigger: step,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse'
-          }
-        }
-      );
+  gsap.from('.facade-panel', {
+    scrollTrigger: {
+      trigger: '.facade-grid',
+      start: 'top 80%',
+      toggleActions: 'play none none none'
+    },
+    y: 50,
+    opacity: 0,
+    duration: 1.2,
+    stagger: 0.15,
+    ease: 'expo.out'
+  });
 
-      // Trigger image crossfade and active dot
-      ScrollTrigger.create({
-        trigger: step,
-        start: 'top 50%',
-        end: 'bottom 50%',
-        onEnter: () => activateStep(i),
-        onEnterBack: () => activateStep(i),
-      });
-    });
-
-    function activateStep(index) {
-      processSteps.forEach((s, i) => {
-        if (i === index) s.classList.add('active');
-        else s.classList.remove('active');
-      });
-      processImages.forEach((img, i) => {
-        if (i === index) img.classList.add('process__img--active');
-        else img.classList.remove('process__img--active');
-      });
-    }
+  // ── CTA MAGNETIC ─────────────────────────────────── //
+  const ctaHeading = document.querySelector('.cta-magnetic__heading');
+  if (ctaHeading) {
+    splitReveal(ctaHeading, '.cta-magnetic', 'top 75%');
   }
 }
 
 // ── SPLIT TEXT REVEAL HELPER ──────────────────────── //
 function splitReveal(el, triggerSel, startPos) {
-  if (!el || typeof SplitText === 'undefined') return;
+  if (!el) return;
+
+  const getTrigger = () => triggerSel ? document.querySelector(triggerSel) || el : el;
+
+  if (typeof SplitText === 'undefined') {
+    gsap.from(el, {
+      opacity: 0,
+      y: 40,
+      duration: 1,
+      ease: 'expo.out',
+      scrollTrigger: {
+        trigger: getTrigger(),
+        start: startPos || 'top 80%',
+        toggleActions: 'play none none none'
+      }
+    });
+    return;
+  }
+
   try {
     const split = new SplitText(el, { type: 'lines', linesClass: 'line-wrapper' });
     split.lines.forEach(line => {
@@ -414,6 +394,8 @@ function splitReveal(el, triggerSel, startPos) {
       inner.innerHTML = line.innerHTML;
       line.innerHTML = '';
       line.style.overflow = 'hidden';
+      line.style.padding = '0.15em 0';
+      line.style.margin = '-0.15em 0';
       line.appendChild(inner);
     });
 
@@ -424,20 +406,20 @@ function splitReveal(el, triggerSel, startPos) {
       stagger: 0.1,
       ease: 'expo.out',
       scrollTrigger: {
-        trigger: el,
+        trigger: getTrigger(),
         start: startPos || 'top 80%',
         toggleActions: 'play none none none'
       }
     });
   } catch(e) {
-    // Fallback if SplitText not available
+    // Fallback if SplitText throws error
     gsap.from(el, {
       opacity: 0,
       y: 40,
       duration: 1,
       ease: 'expo.out',
       scrollTrigger: {
-        trigger: el,
+        trigger: getTrigger(),
         start: startPos || 'top 80%',
         toggleActions: 'play none none none'
       }

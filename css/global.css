@@ -8,7 +8,7 @@
 /* ── DESIGN TOKENS ───────────────────────────────── */
 :root {
   --deep-navy:    #0D2136;
-  --warm-white:   #FAFAF8;
+  --warm-white:   #F9F6EB; /* Light golden white */
   --gold:         #D4BA83;
   --gold-light:   #E8D4A6;
   --gold-dark:    #B8954E;
@@ -201,7 +201,7 @@ svg { display: block; }
 
 /* ── SECTION LABEL ────────────────────────────────── */
 .section-label {
-  display: flex; align-items: center; gap: var(--space-4);
+  display: inline-flex; align-items: center; gap: var(--space-4);
   margin-bottom: var(--space-8);
 }
 .section-label span {
@@ -215,6 +215,8 @@ svg { display: block; }
   width: 40px; height: 1px;
   background: var(--gold); flex-shrink: 0;
 }
+.section--light .section-label span { color: var(--gold-dark); }
+.section--light .section-label::before { background: var(--gold-dark); }
 
 /* ── BUTTONS ──────────────────────────────────────── */
 .btn {
@@ -243,6 +245,10 @@ svg { display: block; }
 .btn--outline::after { background: var(--warm-white); }
 .btn--outline:hover { color: var(--deep-navy); border-color: var(--warm-white); }
 
+.btn--outline-dark { background: transparent; color: var(--deep-navy); border-color: rgba(13,33,54,0.3); }
+.btn--outline-dark::after { background: var(--deep-navy); }
+.btn--outline-dark:hover { color: var(--warm-white); border-color: var(--deep-navy); }
+
 .btn .btn__text { position: relative; z-index: 1; }
 .btn .btn__arrow { position: relative; z-index: 1; transition: transform var(--dur-med) var(--ease-luxury); }
 .btn:hover .btn__arrow { transform: translateX(6px); }
@@ -270,6 +276,9 @@ svg { display: block; }
 .section { position: relative; padding: var(--space-section) 0; overflow: hidden; }
 .section--dark { background: var(--deep-navy); }
 .section--mid { background: var(--navy-mid); }
+.section--light { background: var(--warm-white); color: var(--deep-navy); }
+.section--light h1, .section--light h2, .section--light h3, .section--light h4 { color: var(--deep-navy); }
+.section--light p { color: var(--deep-navy-80); }
 
 /* ── ARCHITECTURAL GRID ───────────────────────────── */
 .arch-grid {
