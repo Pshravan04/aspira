@@ -774,6 +774,187 @@ svg { display: block; }
 }
 .partner-logo:hover { color: rgba(250,250,248,0.4); }
 
+/* ── FLOATING ACTIONS (WhatsApp + Popup Trigger) ──── */
+.float-actions {
+  position: fixed;
+  bottom: var(--space-8);
+  right: var(--space-8);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.float-actions__btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  transition: transform var(--dur-med) var(--ease-luxury), box-shadow var(--dur-med) ease;
+  cursor: pointer;
+  border: none;
+}
+
+.float-actions__btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+}
+
+.float-actions__btn--whatsapp {
+  background: #25D366;
+  color: #fff;
+}
+
+.float-actions__btn--callback {
+  background: var(--gold);
+  color: var(--deep-navy);
+  width: 44px;
+  height: 44px;
+}
+
+/* ── POPUP MODAL ───────────────────────────────────── */
+.popup-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-med) var(--ease-luxury);
+}
+
+.popup-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.popup-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(13,33,54,0.85);
+  backdrop-filter: blur(8px);
+}
+
+.popup-modal__content {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid rgba(212,186,131,0.15);
+  border-radius: 24px;
+  padding: var(--space-12);
+  width: 90%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: translateY(30px) scale(0.96);
+  transition: transform var(--dur-med) var(--ease-luxury);
+}
+
+.popup-modal.open .popup-modal__content {
+  transform: translateY(0) scale(1);
+}
+
+.popup-modal__close {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: none;
+  color: var(--warm-white);
+  font-size: var(--text-2xl);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease;
+}
+
+.popup-modal__close:hover {
+  background: rgba(212,186,131,0.15);
+  color: var(--gold);
+}
+
+.popup-modal__header {
+  margin-bottom: var(--space-8);
+}
+
+.popup-modal__title {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--warm-white);
+  line-height: 1.1;
+  margin-bottom: var(--space-4);
+}
+
+.popup-modal__title em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.popup-modal__sub {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: rgba(250,250,248,0.5);
+  line-height: 1.7;
+}
+
+.popup-modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.popup-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.popup-modal__form input,
+.popup-modal__form select,
+.popup-modal__form textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: var(--space-3) var(--space-4);
+  color: var(--warm-white);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  outline: none;
+  transition: border-color var(--dur-fast) ease;
+}
+
+.popup-modal__form input:focus,
+.popup-modal__form select:focus,
+.popup-modal__form textarea:focus {
+  border-color: var(--gold);
+}
+
+.popup-modal__form input::placeholder,
+.popup-modal__form textarea::placeholder {
+  color: rgba(255,255,255,0.25);
+}
+
+.popup-modal__form select option {
+  background: var(--deep-navy);
+  color: var(--warm-white);
+}
+
+.popup-modal__form textarea {
+  resize: none;
+  min-height: 80px;
+}
+
 /* ── RESPONSIVE ───────────────────────────────────── */
 @media (max-width: 1024px) {
   .nav__links-left, .nav__links-right { display: none; }
@@ -787,4 +968,7 @@ svg { display: block; }
   .footer__grid { grid-template-columns: 1fr; }
   .stats-bar { grid-template-columns: 1fr 1fr; }
   .cta-banner__actions { flex-direction: column; align-items: center; }
+  .float-actions { bottom: var(--space-4); right: var(--space-4); }
+  .float-actions__btn { width: 44px; height: 44px; }
+  .float-actions__btn--callback { width: 38px; height: 38px; }
 }

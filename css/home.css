@@ -145,7 +145,6 @@
   color: var(--warm-white);
   margin-bottom: 0;
   text-align: left;
-  white-space: nowrap;
 }
 
 /* Global SplitText Styles */
@@ -909,7 +908,7 @@
 /* ── CTA CARD (Pop-out Layout) ────────────────────── */
 .cta-card-section {
   padding: var(--space-16) 0; /* Reduced from massive 1.5x section space */
-  background: var(--warm-white);
+  background: var(--navy-mid);
   overflow: visible;
 }
 .cta-card {
@@ -1146,6 +1145,10 @@
 
 /* RESPONSIVE UPDATES */
 @media (max-width: 1024px) {
+  .hero__metrics { grid-template-columns: repeat(2, 1fr); }
+  .hero__metric { padding: var(--space-4); border-bottom: 1px solid rgba(212,186,131,0.1); }
+  .hero__metric:nth-child(even) { border-right: none; }
+  .hero__metric:nth-child(n+3) { border-bottom: none; }
   .about-creative__container { flex-direction: column; }
   .about-creative__left, .about-creative__right { width: 100%; }
   .about-creative__left { padding-bottom: var(--space-8); }
@@ -1185,6 +1188,13 @@
 @media (max-width: 768px) {
   .hero__headline {
     font-size: clamp(2.5rem, 10vw, 5rem);
+  }
+  .hero__content-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero__scroll {
+    display: none;
   }
   .hero__building-wrap {
     width: 120%; /* Expand to show more on mobile */

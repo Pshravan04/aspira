@@ -7,8 +7,10 @@
   <meta name="description" content="Contact ASPIRA's facade specialists for a consultation. Curtain walls, glass facades, ACP cladding, villa facades, and more across the UAE and MENA."/>
   <link rel="stylesheet" href="css/global.css"/>
   <link rel="stylesheet" href="css/pages.css"/>
+  <link rel="stylesheet" href="css/contact.css"/>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/SplitText.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
 </head>
 <body>
@@ -38,52 +40,84 @@
 
   <main>
 
-    <!-- HERO -->
-    <section class="page-hero">
-      <!-- Background layers -->
-      <div class="page-hero__bg">
-        <img src="assets/images/contact_hero.png" alt="" class="page-hero__bg-img" loading="eager"/>
-        <div class="page-hero__overlay"></div>
+    <!-- ══════════════════════════════════════════════════
+         SECTION 1 — CINEMATIC HERO
+    ══════════════════════════════════════════════════ -->
+    <section class="contact-hero" aria-label="Contact Hero">
+      <div class="contact-hero__bg">
+        <img src="assets/images/hero-img.png" alt="" class="contact-hero__bg-img" loading="eager"/>
+        <div class="contact-hero__overlay"></div>
       </div>
 
-      <div class="container">
-        <div class="page-hero__content">
-          <div class="page-hero__label section-label"><span>Contact</span></div>
-          <h1 class="page-hero__title gsap-fade-up">Let's Build<br><em>Something</em><br>Extraordinary</h1>
-          <p class="page-hero__sub gsap-fade-up">Tell us about your project. Our facade specialists respond within 24 hours.</p>
+      <div class="contact-hero__noise"></div>
+
+      <div class="contact-hero__arch-svg" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0"    y1="0"   x2="1440" y2="900" stroke="#D4BA83" stroke-width="0.4" opacity="0.15"/>
+          <line x1="720"  y1="0"   x2="720"  y2="900" stroke="#D4BA83" stroke-width="0.3" opacity="0.1"/>
+          <line x1="0"    y1="450" x2="1440" y2="450" stroke="#D4BA83" stroke-width="0.3" opacity="0.1"/>
+          <rect x="60" y="100" width="400" height="700" stroke="#D4BA83" stroke-width="0.5" opacity="0.1"/>
+          <rect x="100" y="140" width="320" height="620" stroke="#D4BA83" stroke-width="0.3" opacity="0.08"/>
+          <line x1="240" y1="0" x2="240" y2="900" stroke="#D4BA83" stroke-width="0.3" opacity="0.1"/>
+          <line x1="480" y1="0" x2="480" y2="900" stroke="#D4BA83" stroke-width="0.3" opacity="0.1"/>
+          <line x1="960" y1="0" x2="960" y2="900" stroke="#D4BA83" stroke-width="0.3" opacity="0.1"/>
+          <line x1="1200" y1="0" x2="1200" y2="900" stroke="#D4BA83" stroke-width="0.3" opacity="0.1"/>
+          <path d="M 60 300 L 1440 300" stroke="#D4BA83" stroke-width="0.3" opacity="0.1"/>
+          <path d="M 60 500 L 1440 500" stroke="#D4BA83" stroke-width="0.3" opacity="0.1"/>
+          <path d="M 60 700 L 1440 700" stroke="#D4BA83" stroke-width="0.3" opacity="0.1"/>
+          <circle cx="240" cy="300" r="3" fill="#D4BA83" opacity="0.15"/>
+          <circle cx="960" cy="500" r="2" fill="#D4BA83" opacity="0.15"/>
+          <circle cx="480" cy="700" r="2" fill="#D4BA83" opacity="0.15"/>
+        </svg>
+      </div>
+
+      <div class="container" style="display:flex;align-items:flex-end;width:100%;position:relative;z-index:5;">
+        <div class="contact-hero__content">
+          <div class="contact-hero__label section-label"><span>Contact</span></div>
+          <h1 class="contact-hero__title">Let's Build<br><em>Something</em> Extraordinary.</h1>
+          <p class="contact-hero__sub">Tell us about your project. Our facade specialists respond within 24 hours.</p>
+          <div style="margin-top:var(--space-6);">
+            <a href="#contact-form" class="btn btn--gold" style="font-size:12px;"><span class="btn__text">Send a Message</span><span class="btn__arrow">→</span></a>
+          </div>
+          <span class="contact-hero__accent-line"></span>
+        </div>
+      </div>
+
+      <div class="contact-hero__scroll" aria-hidden="true">
+        <div class="contact-hero__scroll-line"></div>
+        <span class="contact-hero__scroll-text">Scroll</span>
+      </div>
+
+      <div class="contact-hero__metrics" aria-label="Quick contact">
+        <div class="contact-hero__metric">
+          <div class="contact-hero__metric-num" style="font-size:var(--text-xl);">+971 4 340 8822</div>
+          <div class="contact-hero__metric-label">Call Us</div>
+        </div>
+        <div class="contact-hero__metric">
+          <div class="contact-hero__metric-num" style="font-size:var(--text-xl);">info@aspirafacades.com</div>
+          <div class="contact-hero__metric-label">Email Us</div>
+        </div>
+        <div class="contact-hero__metric">
+          <div class="contact-hero__metric-num counter-anim" data-target="24" data-suffix=" hrs">0 hrs</div>
+          <div class="contact-hero__metric-label">Response Time</div>
+        </div>
+        <div class="contact-hero__metric">
+          <div class="contact-hero__metric-num" style="font-size:var(--text-xl);">8am – 6pm</div>
+          <div class="contact-hero__metric-label">Mon–Fri · GST</div>
         </div>
       </div>
     </section>
 
-    <!-- QUICK CONTACT STRIP -->
-    <div class="stats-bar">
-      <div class="stat-item" style="cursor:default;">
-        <div class="stat-item__val" style="font-size:var(--text-xl);">+971 4 340 8822</div>
-        <div class="stat-item__label">Call Us</div>
-      </div>
-      <div class="stat-item" style="cursor:default;">
-        <div class="stat-item__val" style="font-size:var(--text-xl);">info@aspirafacades.com</div>
-        <div class="stat-item__label">Email Us</div>
-      </div>
-      <div class="stat-item" style="cursor:default;">
-        <div class="stat-item__val counter-anim" data-target="24" data-suffix=" hrs">0 hrs</div>
-        <div class="stat-item__label">Response Time</div>
-      </div>
-      <div class="stat-item" style="cursor:default;">
-        <div class="stat-item__val" style="font-size:var(--text-xl);">Mon–Fri</div>
-        <div class="stat-item__label">8am – 6pm GST</div>
-      </div>
-    </div>
-
-    <!-- CONTACT FORM + INFO -->
+    <!-- ══════════════════════════════════════════════════
+         SECTION 2 — CONTACT FORM + INFO
+    ══════════════════════════════════════════════════ -->
     <section class="contact-main section">
       <div class="container">
         <div class="contact-main__inner">
-          <!-- Info Left -->
           <div>
             <div class="section-label"><span>Get In Touch</span></div>
-            <h2 class="contact-info__heading gsap-fade-up">Your Vision,<br>Our <em>Expertise</em></h2>
-            <p class="contact-info__text gsap-fade-up">Whether you're in early concept stages or ready to begin, our team of facade specialists is ready to guide your project from vision to completion. Every enquiry receives a personal response from a senior specialist within 24 hours.</p>
+            <h2 class="contact-info__heading">Your Vision,<br>Our <em>Expertise</em></h2>
+            <p class="contact-info__text">Whether you're in early concept stages or ready to begin, our team of facade specialists is ready to guide your project from vision to completion. Every enquiry receives a personal response from a senior specialist within 24 hours.</p>
 
             <div class="contact-details">
               <div class="contact-detail">
@@ -101,7 +135,7 @@
                 </div>
                 <div>
                   <div class="contact-detail__label">Phone</div>
-                  <div class="contact-detail__value">+971 4 340 8822</div>
+                  <div class="contact-detail__value"><a href="tel:+97143408822" style="color:inherit;">+971 4 340 8822</a></div>
                 </div>
               </div>
               <div class="contact-detail">
@@ -110,7 +144,7 @@
                 </div>
                 <div>
                   <div class="contact-detail__label">Email</div>
-                  <div class="contact-detail__value">info@aspirafacades.com</div>
+                  <div class="contact-detail__value"><a href="mailto:info@aspirafacades.com" style="color:inherit;">info@aspirafacades.com</a></div>
                 </div>
               </div>
               <div class="contact-detail">
@@ -125,8 +159,7 @@
             </div>
           </div>
 
-          <!-- Form Right -->
-          <div class="contact-form-wrap gsap-scale-in">
+          <div class="contact-form-wrap">
             <h3 class="contact-form__title">Request a Consultation</h3>
             <form action="#" method="post" id="contact-form" novalidate>
               <div class="form-row">
@@ -195,31 +228,62 @@
       </div>
     </section>
 
-    <!-- OFFICES -->
+    <!-- ══════════════════════════════════════════════════
+         SECTION 3 — MARQUEE DIVIDER
+    ══════════════════════════════════════════════════ -->
+    <div class="contact-marquee">
+      <div class="contact-marquee__wrap">
+        <div class="contact-marquee__track">
+          <span class="contact-marquee__text">Dubai</span>
+          <span class="contact-marquee__sep">✦</span>
+          <span class="contact-marquee__text">Abu Dhabi</span>
+          <span class="contact-marquee__sep">✦</span>
+          <span class="contact-marquee__text">Riyadh</span>
+          <span class="contact-marquee__sep">✦</span>
+          <span class="contact-marquee__text">Doha</span>
+          <span class="contact-marquee__sep">✦</span>
+          <span class="contact-marquee__text">Dubai</span>
+          <span class="contact-marquee__sep">✦</span>
+          <span class="contact-marquee__text">Abu Dhabi</span>
+          <span class="contact-marquee__sep">✦</span>
+          <span class="contact-marquee__text">Riyadh</span>
+          <span class="contact-marquee__sep">✦</span>
+          <span class="contact-marquee__text">Doha</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 4 — OFFICES
+    ══════════════════════════════════════════════════ -->
     <section class="office-location section">
       <div class="container">
         <div class="office-location__inner">
           <div>
             <div class="section-label"><span>Find Us</span></div>
-            <h2 class="gsap-fade-up" style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);font-weight:700;color:var(--warm-white);line-height:1.1;margin-bottom:var(--space-10);">Our <em style="color:var(--gold);font-style:italic;">Offices</em></h2>
+            <h2 class="contact-offices__heading">Our <em>Offices</em></h2>
             <div class="office-card">
-              <div class="office-card__city">🇦🇪 Dubai — Headquarters</div>
+              <div class="office-card__city">Dubai — Headquarters</div>
               <div class="office-card__addr">Building 7, Dubai Investment Park Phase 1<br/>Dubai, United Arab Emirates · P.O. Box 12345</div>
+              <a href="tel:+97143408822" class="office-card__cta">Call This Office →</a>
             </div>
             <div class="office-card">
-              <div class="office-card__city">🇦🇪 Abu Dhabi</div>
+              <div class="office-card__city">Abu Dhabi</div>
               <div class="office-card__addr">Al Maryah Island Business District<br/>Abu Dhabi, United Arab Emirates</div>
+              <a href="tel:+97143408822" class="office-card__cta">Call This Office →</a>
             </div>
             <div class="office-card">
-              <div class="office-card__city">🇸🇦 Riyadh</div>
+              <div class="office-card__city">Riyadh</div>
               <div class="office-card__addr">King Fahad Road, Olaya District<br/>Riyadh, Kingdom of Saudi Arabia</div>
+              <a href="tel:+97143408822" class="office-card__cta">Call This Office →</a>
             </div>
             <div class="office-card">
-              <div class="office-card__city">🇶🇦 Doha</div>
+              <div class="office-card__city">Doha</div>
               <div class="office-card__addr">West Bay Commercial District<br/>Doha, State of Qatar</div>
+              <a href="tel:+97143408822" class="office-card__cta">Call This Office →</a>
             </div>
           </div>
-          <div class="office-map gsap-scale-in">
+          <div class="office-map">
             <div class="office-map__pin">
               <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto 1rem;opacity:0.4;"><circle cx="30" cy="24" r="14" stroke="#D4BA83" stroke-width="1.5"/><path d="M30 38 L30 58" stroke="#D4BA83" stroke-width="1.5"/><circle cx="30" cy="24" r="5" fill="#D4BA83" fill-opacity="0.3"/></svg>
               <p style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:600;color:var(--warm-white);margin-bottom:var(--space-2);">Dubai Investment Park</p>
@@ -230,47 +294,48 @@
       </div>
     </section>
 
-    <!-- CONSULTATION PROCESS -->
-    <section class="section" style="background:var(--deep-navy);">
+    <!-- ══════════════════════════════════════════════════
+         SECTION 5 — CONSULTATION PROCESS
+    ══════════════════════════════════════════════════ -->
+    <section class="contact-process section">
       <div class="container">
         <div class="section-label"><span>What Happens Next</span></div>
-        <h2 class="gsap-fade-up" style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);font-weight:700;color:var(--warm-white);margin-bottom:var(--space-12);line-height:1.1;">Our Consultation <em style="color:var(--gold);font-style:italic;">Process</em></h2>
-        <div class="consultation-steps" style="max-width:760px;">
+        <h2 class="contact-process__heading">Our Consultation <em>Process</em></h2>
+        <div class="consultation-steps">
           <div class="consult-step"><div class="consult-step__num">01</div><div><div class="consult-step__title">Initial Response (24 Hours)</div><p class="consult-step__desc">A senior facade specialist reviews your enquiry and contacts you personally to understand your project's scope, timeline, and ambitions.</p></div></div>
           <div class="consult-step"><div class="consult-step__num">02</div><div><div class="consult-step__title">Needs Assessment Meeting</div><p class="consult-step__desc">We schedule a detailed discovery meeting — in-person or virtual — to review drawings, discuss requirements, and identify the right facade solution for your project.</p></div></div>
           <div class="consult-step"><div class="consult-step__num">03</div><div><div class="consult-step__title">Tailored Technical Proposal</div><p class="consult-step__desc">Within 5–7 working days, we deliver a comprehensive proposal: system recommendations, indicative pricing, programme outline, and relevant case studies.</p></div></div>
           <div class="consult-step"><div class="consult-step__num">04</div><div><div class="consult-step__title">Design Development & Appointment</div><p class="consult-step__desc">Upon appointment, our team begins detailed engineering, working collaboratively with your architect and project team through every design stage.</p></div></div>
+        <div style="text-align:center;margin-top:var(--space-10);">
+          <a href="#contact-form" class="btn btn--outline-dark"><span class="btn__text">Start Your Consultation</span><span class="btn__arrow">→</span></a>
         </div>
       </div>
     </section>
 
-    <!-- FAQS -->
-    <section class="faqs section" style="background:var(--navy-mid);">
+    <!-- ══════════════════════════════════════════════════
+         SECTION 7 — CTA CARD
+    ══════════════════════════════════════════════════ -->
+    <section class="contact-cta section">
       <div class="container">
-        <div class="section-label"><span>FAQs</span></div>
-        <h2 class="gsap-fade-up" style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);font-weight:700;color:var(--warm-white);margin-bottom:var(--space-10);line-height:1.1;">Frequently Asked <em style="color:var(--gold);font-style:italic;">Questions</em></h2>
-        <div style="max-width:800px;">
-          <div class="faq-item"><div class="faq-item__q"><span class="faq-item__question">What types of buildings does ASPIRA work on?</span><span class="faq-item__icon">+</span></div><div class="faq-item__answer">ASPIRA works across all building typologies — commercial towers, residential compounds, luxury villas, hotels, retail developments, educational institutions, and government buildings. We handle projects from small villa facade renovations to 60+ storey high-rise curtain wall systems.</div></div>
-          <div class="faq-item"><div class="faq-item__q"><span class="faq-item__question">What is the minimum project size you work on?</span><span class="faq-item__icon">+</span></div><div class="faq-item__answer">We work on projects from AED 200,000 upwards for residential facade systems. For commercial projects, our typical engagement starts from AED 1 million. We also offer a premium residential design and consultation service for single luxury villas.</div></div>
-          <div class="faq-item"><div class="faq-item__q"><span class="faq-item__question">Do you handle design, supply, and installation?</span><span class="faq-item__icon">+</span></div><div class="faq-item__answer">Yes — ASPIRA is a full turnkey facade contractor. We offer complete design and engineering, material specification and procurement, fabrication at our own facility, and professional installation by our certified teams. One point of contact from concept through completion.</div></div>
-          <div class="faq-item"><div class="faq-item__q"><span class="faq-item__question">Which countries do you operate in?</span><span class="faq-item__icon">+</span></div><div class="faq-item__answer">ASPIRA is headquartered in Dubai with regional offices in Abu Dhabi, Riyadh, and Doha. We deliver projects across the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt, and select projects in Europe and Southeast Asia.</div></div>
-          <div class="faq-item"><div class="faq-item__q"><span class="faq-item__question">What warranty do you offer?</span><span class="faq-item__icon">+</span></div><div class="faq-item__answer">All ASPIRA projects come with a comprehensive 10-year structural warranty, 5-year weather-tightness warranty, and manufacturer warranties on glass and aluminum components ranging from 10 to 25 years. We also offer post-completion maintenance service contracts.</div></div>
-          <div class="faq-item"><div class="faq-item__q"><span class="faq-item__question">How long does a typical facade project take?</span><span class="faq-item__icon">+</span></div><div class="faq-item__answer">A luxury villa facade typically takes 3–5 months from design to completion. A mid-rise commercial building takes 8–14 months. Large high-rise projects span 18–36 months. We provide a detailed programme at proposal stage.</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta-banner">
-      <div class="cta-banner__bg"></div>
-      <div class="container">
-        <div class="cta-banner__content">
-          <div class="cta-banner__label section-label"><span>Talk To Us</span></div>
-          <h2 class="cta-banner__heading">Every Great Facade Begins<br>With a <em>Conversation</em></h2>
-          <p class="cta-banner__sub">+971 4 340 8822 · info@aspirafacades.com</p>
-          <div class="cta-banner__actions">
-            <a href="tel:+97143408822"              class="btn btn--gold"><span class="btn__text">Call Us Now</span></a>
-            <a href="mailto:info@aspirafacades.com" class="btn btn--outline"><span class="btn__text">Email Us</span></a>
+        <div class="contact-cta__card">
+          <div class="contact-cta__pattern"></div>
+          <div class="contact-cta__content">
+            <div class="section-label"><span>Talk To Us</span></div>
+            <h2 class="contact-cta__heading">Every Great Facade Begins<br>With a <em>Conversation</em></h2>
+            <p class="contact-cta__desc">+971 4 340 8822 · info@aspirafacades.com</p>
+            <div class="contact-cta__actions">
+              <a href="tel:+97143408822" class="contact-cta__btn contact-cta__btn--call">
+                <span>Call Us Now</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 4H8L10 9L7.5 10.5C8.57 12.57 10.43 14.43 12.5 15.5L14 13L19 15V19C19 19 15 21 10 16C5 11 3 7 3 7L4 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </a>
+              <a href="mailto:info@aspirafacades.com" class="contact-cta__btn contact-cta__btn--outline">
+                <span>Email Us</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="12" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M2 7L10 12L18 7" stroke="currentColor" stroke-width="1.5"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="contact-cta__visual">
+            <img src="assets/images/hero-img.png" alt="3D Building Render" class="contact-cta__img">
           </div>
         </div>
       </div>
@@ -317,16 +382,51 @@
     </div>
   </footer>
 
+  <!-- Floating Actions -->
+  <div class="float-actions">
+    <button class="float-actions__btn float-actions__btn--callback" id="popup-trigger" aria-label="Request a callback">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 4H8L10 9L7.5 10.5C8.57 12.57 10.43 14.43 12.5 15.5L14 13L19 15V19C19 19 15 21 10 16C5 11 3 7 3 7L4 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    </button>
+    <a href="https://wa.me/97143408822" target="_blank" rel="noopener" class="float-actions__btn float-actions__btn--whatsapp" aria-label="Chat on WhatsApp">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 0C4.925 0 0 4.925 0 11C0 13.62 0.98 16.02 2.52 17.94L0.6 21.5L4.48 20.08C6.2 21.2 8.32 22 11 22C17.075 22 22 17.075 22 11C22 4.925 17.075 0 11 0Z" fill="white"/><path d="M15.9 12.6C15.9 13.1 14.9 14.1 14.4 14.6C13.9 15.1 12.9 15.1 11.9 14.6C10.9 14.1 8.9 13.1 7.4 11.6C5.9 10.1 5.4 8.6 4.9 7.6C4.4 6.6 4.4 5.6 4.9 5.1C5.4 4.6 5.9 4.1 6.4 4.1C6.9 4.1 7.4 4.6 7.4 5.1L7.9 6.6C8.4 7.1 7.9 7.6 7.9 7.6L7.4 8.1C7.4 8.1 8.4 10.1 9.4 10.6C10.4 11.1 10.9 10.6 10.9 10.6L11.9 10.1C12.4 9.6 12.9 9.6 13.4 10.1L14.9 11.6C15.4 12.1 15.9 12.1 15.9 12.6Z" fill="#25D366"/></svg>
+    </a>
+  </div>
+
+  <!-- Popup Consultation Modal -->
+  <div class="popup-modal" id="consultation-popup" aria-hidden="true">
+    <div class="popup-modal__overlay" id="popup-overlay"></div>
+    <div class="popup-modal__content">
+      <button class="popup-modal__close" id="popup-close" aria-label="Close">&times;</button>
+      <div class="popup-modal__header">
+        <div class="section-label"><span>Quick Consultation</span></div>
+        <h3 class="popup-modal__title">Request a <em>Callback</em></h3>
+        <p class="popup-modal__sub">Fill in your details and one of our facade specialists will contact you within 24 hours.</p>
+      </div>
+      <form class="popup-modal__form" action="#" method="post">
+        <div class="popup-form-row">
+          <input type="text" placeholder="Full Name *" required />
+          <input type="tel" placeholder="Phone Number *" required />
+        </div>
+        <input type="email" placeholder="Email Address" />
+        <select>
+          <option value="" disabled selected>Select Service...</option>
+          <option>Curtain Wall Systems</option>
+          <option>Glass Facades</option>
+          <option>ACP Cladding</option>
+          <option>Villa Facades</option>
+          <option>High-Rise Systems</option>
+          <option>Other</option>
+        </select>
+        <textarea rows="3" placeholder="Brief project description (optional)"></textarea>
+        <button type="submit" class="btn btn--gold" style="width:100%;justify-content:center;margin-top:0.5rem;">
+          <span class="btn__text">Request Callback</span>
+          <span class="btn__arrow">&rarr;</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script src="js/core.js"></script>
-  <script>
-    document.getElementById('contact-form')?.addEventListener('submit', function(e) {
-      e.preventDefault();
-      const btn = document.getElementById('submit-btn');
-      btn.querySelector('.btn__text').textContent = 'Message Sent ✓';
-      btn.style.background = '#1a5c2e';
-      btn.style.borderColor = '#1a5c2e';
-      btn.disabled = true;
-    });
-  </script>
+  <script src="js/contact.js"></script>
 </body>
 </html>

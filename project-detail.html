@@ -62,6 +62,9 @@
             58-storey commercial landmark featuring ASPIRA's signature unitized curtain wall
             system — 82,000 m² of reflective glass and gold-anodized aluminum.
           </p>
+          <div style="margin-top: var(--space-8);" class="gsap-fade-up">
+            <a href="contact.html" class="btn btn--gold" style="font-size:12px;"><span class="btn__text">Request Similar Solution</span><span class="btn__arrow">→</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -129,6 +132,8 @@
             <div class="project-spec">
               <label>Value</label>
               <span>AED 220 Million</span>
+            <div style="margin-top: var(--space-8);">
+              <a href="contact.html" class="btn btn--outline-dark"><span class="btn__text">Enquire About This System</span><span class="btn__arrow">→</span></a>
             </div>
           </div>
         </div>
@@ -376,6 +381,50 @@
       </div>
     </div>
   </footer>
+
+  <!-- Floating Actions -->
+  <div class="float-actions">
+    <button class="float-actions__btn float-actions__btn--callback" id="popup-trigger" aria-label="Request a callback">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 4H8L10 9L7.5 10.5C8.57 12.57 10.43 14.43 12.5 15.5L14 13L19 15V19C19 19 15 21 10 16C5 11 3 7 3 7L4 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    </button>
+    <a href="https://wa.me/97143408822" target="_blank" rel="noopener" class="float-actions__btn float-actions__btn--whatsapp" aria-label="Chat on WhatsApp">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 0C4.925 0 0 4.925 0 11C0 13.62 0.98 16.02 2.52 17.94L0.6 21.5L4.48 20.08C6.2 21.2 8.32 22 11 22C17.075 22 22 17.075 22 11C22 4.925 17.075 0 11 0Z" fill="white"/><path d="M15.9 12.6C15.9 13.1 14.9 14.1 14.4 14.6C13.9 15.1 12.9 15.1 11.9 14.6C10.9 14.1 8.9 13.1 7.4 11.6C5.9 10.1 5.4 8.6 4.9 7.6C4.4 6.6 4.4 5.6 4.9 5.1C5.4 4.6 5.9 4.1 6.4 4.1C6.9 4.1 7.4 4.6 7.4 5.1L7.9 6.6C8.4 7.1 7.9 7.6 7.9 7.6L7.4 8.1C7.4 8.1 8.4 10.1 9.4 10.6C10.4 11.1 10.9 10.6 10.9 10.6L11.9 10.1C12.4 9.6 12.9 9.6 13.4 10.1L14.9 11.6C15.4 12.1 15.9 12.1 15.9 12.6Z" fill="#25D366"/></svg>
+    </a>
+  </div>
+
+  <!-- Popup Consultation Modal -->
+  <div class="popup-modal" id="consultation-popup" aria-hidden="true">
+    <div class="popup-modal__overlay" id="popup-overlay"></div>
+    <div class="popup-modal__content">
+      <button class="popup-modal__close" id="popup-close" aria-label="Close">&times;</button>
+      <div class="popup-modal__header">
+        <div class="section-label"><span>Quick Consultation</span></div>
+        <h3 class="popup-modal__title">Request a <em>Callback</em></h3>
+        <p class="popup-modal__sub">Fill in your details and one of our facade specialists will contact you within 24 hours.</p>
+      </div>
+      <form class="popup-modal__form" action="#" method="post">
+        <div class="popup-form-row">
+          <input type="text" placeholder="Full Name *" required />
+          <input type="tel" placeholder="Phone Number *" required />
+        </div>
+        <input type="email" placeholder="Email Address" />
+        <select>
+          <option value="" disabled selected>Select Service...</option>
+          <option>Curtain Wall Systems</option>
+          <option>Glass Facades</option>
+          <option>ACP Cladding</option>
+          <option>Villa Facades</option>
+          <option>High-Rise Systems</option>
+          <option>Other</option>
+        </select>
+        <textarea rows="3" placeholder="Brief project description (optional)"></textarea>
+        <button type="submit" class="btn btn--gold" style="width:100%;justify-content:center;margin-top:0.5rem;">
+          <span class="btn__text">Request Callback</span>
+          <span class="btn__arrow">&rarr;</span>
+        </button>
+      </form>
+    </div>
+  </div>
 
   <script src="js/core.js"></script>
   <script>window.dispatchEvent(new CustomEvent('loaderDone'));</script>

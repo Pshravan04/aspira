@@ -64,6 +64,9 @@ function initLenis() {
 
 // ── CUSTOM CURSOR ──────────────────────────────────── //
 function initCursor() {
+  const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  if (isTouch) { document.body.style.cursor = 'auto'; return; }
+
   const cursor     = document.querySelector('.cursor');
   const cursorRing = document.querySelector('.cursor-ring');
   if (!cursor || !cursorRing) return;
@@ -85,7 +88,7 @@ function initCursor() {
   })();
 
   document.addEventListener('mouseover', (e) => {
-    const target = e.target.closest('a, button, .proj-item, .gallery-item, .faq-item__q, .filter-btn, .service-feature__image, .vm-card, .testimonial-card');
+    const target = e.target.closest('a, button, .proj-item, .gallery-item, .faq-item__q, .filter-btn, .vm-card, .testimonial-card');
     if (target) {
       cursor.classList.add('hovering');
       cursorRing.classList.add('hovering');
@@ -93,7 +96,7 @@ function initCursor() {
   });
 
   document.addEventListener('mouseout', (e) => {
-    const target = e.target.closest('a, button, .proj-item, .gallery-item, .faq-item__q, .filter-btn, .service-feature__image, .vm-card, .testimonial-card');
+    const target = e.target.closest('a, button, .proj-item, .gallery-item, .faq-item__q, .filter-btn, .vm-card, .testimonial-card');
     if (target) {
       cursor.classList.remove('hovering');
       cursorRing.classList.remove('hovering');
@@ -339,24 +342,6 @@ function initScrollAnimations() {
     );
   });
 
-  // Service feature blocks alternating
-  gsap.utils.toArray('.service-feature').forEach((el, i) => {
-    const img     = el.querySelector('.service-feature__image');
-    const content = el.querySelector('.service-feature__content');
-    if (img) gsap.fromTo(img,
-      { opacity: 0, x: i % 2 === 0 ? -60 : 60 },
-      { opacity: 1, x: 0, duration: 1.2, ease: 'expo.out',
-        scrollTrigger: { trigger: el, start: 'top 80%', once: true }
-      }
-    );
-    if (content) gsap.fromTo(content,
-      { opacity: 0, x: i % 2 === 0 ? 60 : -60 },
-      { opacity: 1, x: 0, duration: 1.2, ease: 'expo.out', delay: 0.15,
-        scrollTrigger: { trigger: el, start: 'top 80%', once: true }
-      }
-    );
-  });
-
   // Consult steps stagger
   gsap.utils.toArray('.consultation-steps').forEach(steps => {
     gsap.fromTo(steps.querySelectorAll('.consult-step'),
@@ -524,12 +509,36 @@ function initHeroParallax() {
   });
 }
 
+// ── POPUP MODAL ─────────────────────────────────────── //
+function initPopup() {
+  const trigger = document.getElementById('popup-trigger');
+  const popup   = document.getElementById('consultation-popup');
+  const overlay = document.getElementById('popup-overlay');
+  const close   = document.getElementById('popup-close');
+  if (!popup) return;
+
+  function open()  { popup.classList.add('open'); if (lenis) lenis.stop(); }
+  function closePopup() {
+    popup.classList.remove('open');
+    if (lenis) lenis.start();
+  }
+
+  if (trigger) trigger.addEventListener('click', open);
+  if (close)   close.addEventListener('click', closePopup);
+  if (overlay)  overlay.addEventListener('click', closePopup);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && popup.classList.contains('open')) closePopup();
+  });
+}
+
 // ── INIT ───────────────────────────────────────────── //
 document.addEventListener('DOMContentLoaded', () => {
   initLenis();
   initCursor();
   initNav();
   initMarquees();
+  initPopup();
   initFAQ();
   initFilter();
   initDragScroll();
